@@ -1,0 +1,22 @@
+name: Feature request
+description: Something you would like to have
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do
+      description: The problem, not only the solution. English or Chinese is fine. 想解决什么问题, 中英文都可以
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+      description: How it could work, and what you tried instead. 设想的做法, 以及现在怎么绕过
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Contributing
+      options:
+        - label: I could send a pull request for this. 我可以提交 PR

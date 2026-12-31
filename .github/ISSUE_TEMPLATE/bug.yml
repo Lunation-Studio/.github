@@ -1,0 +1,41 @@
+name: Bug report
+description: Something does not work as it should
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        English or Chinese is fine. 中英文都可以
+        Please don't report security problems here; see the Security tab. 安全问题请不要发在这里, 见 Security 页
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected and what you got. 做了什么, 期望什么, 实际怎样
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: The shortest way to see it. 最短的复现步骤
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: A release, a tag or a commit. 发布版本, 标签或提交号
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Operating system, device and anything else that matters. 系统, 设备等
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: Remove passwords, tokens and addresses first. 请先删掉密码, 令牌和地址
+      render: text
