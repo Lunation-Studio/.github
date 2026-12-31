@@ -5,7 +5,13 @@ name: Banner
 
 on:
   schedule:
-    - cron: "11 15 * * *" # 00:11 in Seoul
+    # The day changes at 15:00 UTC. GitHub often starts these hours late, so ask
+    # many times: the first run after midnight draws the new day, and a run that
+    # finds nothing new leaves the branch alone.
+    - cron: "23 8-17 * * *"
+  push: # a change to the drawing shows at once
+    branches: [main]
+    paths: [banner/**, .github/workflows/banner.yml]
   public: # the first one, as soon as the repository is public
   workflow_dispatch:
 
@@ -17,7 +23,7 @@ concurrency: banner
 jobs:
   draw:
     # Minutes are only free in a public repository.
-    if: github.event.repository.visibility == 'public'
+    if: ${{ !github.event.repository.private }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
