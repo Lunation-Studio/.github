@@ -10,8 +10,7 @@ Report it in one of these ways:
 Include what an attacker can do, the version or commit you tested, and the steps or a small program that
 shows the problem. A report in English or Chinese is fine.
 
-We confirm that we received your report, tell you whether we can reproduce it, and agree with you on when
-to publish. The advisory credits you unless you ask us not to. Lunation Studio is a small team, so an
-answer can take a few days.
+Lunation Studio is a small team. We try to answer within 7 working days, tell you whether we can reproduce
+the problem, and agree with you on when to publish it. The advisory credits you unless you ask us not to.
 
 Fixes go into the latest release, or into the default branch where a repository has no releases.
