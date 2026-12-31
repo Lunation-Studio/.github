@@ -1,0 +1,26 @@
+# Draws the banner of the organization page anew every day, with the date and the
+# Moon of that day in Seoul. The pictures go to the `banner` branch, which only
+# ever holds one commit, so `main` keeps a readable history.
+name: Banner
+
+on:
+  schedule:
+    - cron: "11 15 * * *" # 00:11 in Seoul
+  public: # the first one, as soon as the repository is public
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: banner
+
+jobs:
+  draw:
+    # Minutes are only free in a public repository.
+    if: github.event.repository.visibility == 'public'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: node banner/render.mjs "$RUNNER_TEMP/banner"
+      - run: sh banner/publish.sh "$RUNNER_TEMP/banner"
